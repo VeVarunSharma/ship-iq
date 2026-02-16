@@ -1,0 +1,25 @@
+# ShipIQ — Example Goal/OKR Configuration
+# Copy this file to shipiq.config.yaml and customize for your organization
+
+goals:
+  - id: "reduce-churn"
+    title: "Reduce Customer Churn by 5%"
+    category: "Revenue"
+    target_date: "2026-03-31"
+    github_labels: ["churn-reduction", "customer-retention"]
+    github_milestone: "Q3 Churn Initiative"
+    keywords: ["churn", "retention", "customer loss", "checkout", "payment"]
+
+  - id: "platform-reliability"
+    title: "Achieve 99.95% Platform Uptime"
+    category: "Reliability"
+    target_date: "2026-06-30"
+    github_labels: ["reliability", "sre", "uptime"]
+    keywords: ["uptime", "reliability", "incident", "SLA", "availability"]
+
+  - id: "dev-velocity"
+    title: "Increase Developer Velocity by 20%"
+    category: "Engineering"
+    target_date: "2026-06-30"
+    github_labels: ["dx", "developer-experience", "tooling"]
+    keywords: ["developer experience", "CI/CD", "build time", "onboarding"]
