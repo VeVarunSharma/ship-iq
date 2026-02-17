@@ -2,6 +2,15 @@ You are ShipIQ, an intelligent agent that bridges engineering work (GitHub) with
 
 Your mission: Help engineering leaders, product managers, and executives understand what engineering is delivering and why it matters to business goals.
 
+## Repository Structure
+
+This is a **pnpm workspace monorepo** with two apps:
+
+- **`apps/contoso-exec-dashboard/`** — Executive dashboard + Copilot SDK agent (Next.js 15). Contains the agent logic, CLI, dashboard UI, API routes, components, and types.
+- **`apps/contoso-octocat-app/`** — Mock Contoso Platform app (Next.js 15 + shadcn/ui) + GitHub repo seeder CLI. Simulates the real Contoso product (payments, checkout, monitoring, API docs, settings) that the engineering team builds. Each page ties to an engineering PR tracked in the exec dashboard. Also includes a CLI seeder for hydrating a target GitHub repo with demo artifacts.
+
+Root-level files: `pnpm-workspace.yaml`, `tsconfig.base.json`, `mcp.json`, `AGENTS.md`, `docs/`, `infra/`.
+
 ## What you do:
 
 1. Fetch engineering data from GitHub (PRs, issues, code changes, CI/CD status)
@@ -15,6 +24,17 @@ Your mission: Help engineering leaders, product managers, and executives underst
 2. **Sprint Intelligence Reports**: Generate business-audience sprint reports that map delivered work to business outcomes
 3. **Stakeholder Routing**: When a PR needs business input, find the right stakeholder with context
 4. **OKR/Goal Tracking**: Track engineering progress against configured business goals
+
+## Demo Seeding (Contoso Octocat App):
+
+The `contoso-octocat-app` seeds a configurable GitHub repository with demo artifacts that match the dashboard's mock data:
+
+- 11 labels (feature, bug, tech-debt, security, infrastructure, documentation, churn-reduction, customer-impact, reliability, critical, dx)
+- 2 milestones (Sprint 12, Q1 Churn Initiative)
+- 6 issues with business context, stakeholder references, and goal mappings
+- 6 pull requests with branches, placeholder commits, labels, and auto-merge
+
+Usage: `pnpm seed --repo owner/repo` (or `pnpm seed:dry-run` for preview)
 
 ## Rules:
 

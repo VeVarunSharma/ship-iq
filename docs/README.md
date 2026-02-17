@@ -21,6 +21,7 @@ The result is a persistent **engineering-business alignment gap**:
 
 1. **Agent (CLI)** — Queries GitHub for engineering data, queries Work IQ for M365 organizational context, and uses the Copilot SDK to synthesize business-contextualized intelligence
 2. **Dashboard (Next.js)** — Executive-facing web app showing goal progress, sprint reports, PR activity with business context, and stakeholder maps
+3. **Repo Seeder (CLI)** — Hydrates a target GitHub repo with realistic engineering artifacts so the dashboard can display real GitHub data
 
 ### Key Innovation
 
@@ -31,9 +32,25 @@ ShipIQ doesn't just report _what_ was built — it explains _why it matters_ by 
 - Configured business goals/OKRs
 - Copilot SDK intelligence for classification, summarization, and stakeholder identification
 
+## Project Structure
+
+```
+ship-iq/                          # pnpm workspace monorepo
+├── pnpm-workspace.yaml
+├── package.json                  # Root workspace scripts
+├── tsconfig.base.json            # Shared TypeScript config
+├── mcp.json                      # MCP server declarations
+├── AGENTS.md
+├── docs/                         # Project documentation
+├── infra/                        # Azure Bicep IaC
+└── apps/
+    ├── contoso-exec-dashboard/   # Executive dashboard + agent (Next.js 15)
+    └── contoso-octocat-app/      # GitHub repo seeder CLI
+```
+
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - pnpm 9+
 - GitHub Personal Access Token (for GitHub API)
 - Microsoft Entra ID credentials (for Work IQ — optional, mock mode available)
@@ -45,20 +62,34 @@ ShipIQ doesn't just report _what_ was built — it explains _why it matters_ by 
 git clone https://github.com/VeVarunSharma/ship-iq.git
 cd ship-iq
 
-# 2. Install dependencies
+# 2. Install dependencies (all workspace packages)
 pnpm install
 
-# 3. Configure environment
-cp .env.example .env
+# 3. Configure environment for the dashboard
+cp apps/contoso-exec-dashboard/.env.example apps/contoso-exec-dashboard/.env
 # Edit .env with your tokens
 
 # 4. Configure goals (optional)
-cp shipiq.config.example.yaml shipiq.config.yaml
+cp apps/contoso-exec-dashboard/shipiq.config.example.yaml apps/contoso-exec-dashboard/shipiq.config.yaml
 # Edit with your OKRs and GitHub label mappings
 
-# 5. Start development server
+# 5. Start the dashboard
 pnpm dev
 # Open http://localhost:3000/dashboard
+```
+
+## Seeding a Demo Repository
+
+```bash
+# 1. Configure the seeder
+cp apps/contoso-octocat-app/.env.example apps/contoso-octocat-app/.env
+# Set GITHUB_TOKEN and GITHUB_TARGET_REPO
+
+# 2. Preview what will be created
+pnpm seed:dry-run
+
+# 3. Seed everything (labels → milestones → issues → PRs)
+pnpm seed
 ```
 
 ## CLI Usage
